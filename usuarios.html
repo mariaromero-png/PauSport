@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Usuarios</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>PauSport 💜</h2>
+
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="inventario.html">📦 Inventario</a>
+    <a href="usuarios.html">👥 Usuarios</a>
+    <a href="reportes.html">📊 Reportes</a>
+
+    <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <button id="btnMenu" class="btn-menu">☰</button>
+
+      <div id="menu" class="menu oculto">
+        <a id="btnPerfil">👤 Perfil</a>
+        <a id="btnCerrar">🚪 Cerrar sesión</a>
+      </div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <section class="contenido">
+      <div class="card form-producto">
+        <h3>Crear usuario</h3>
+
+        <div class="form-grid">
+          <input id="uNombre" placeholder="Nombre completo" autocomplete="off">
+          <input id="uCorreo" type="email" placeholder="Correo" autocomplete="off">
+          <input id="uPassword" type="password" placeholder="Contraseña" autocomplete="new-password">
+          <input id="uEdad" type="number" min="1" placeholder="Edad">
+
+          <select id="uRol">
+            <option value="" selected disabled>Selecciona rol</option>
+            <option value="usuario">Usuario</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <select id="uEstado">
+            <option value="" selected disabled>Selecciona estado</option>
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+
+        <button class="btn-agregar" onclick="crearUsuarioDesdePagina()">Crear usuario</button>
+      </div>
+
+      <div id="cardEditarUsuario" class="card form-producto oculto">
+        <h3>Editar usuario</h3>
+
+        <input id="editUsuarioId" type="hidden">
+
+        <div class="form-grid">
+          <input id="editUNombre" placeholder="Nombre completo">
+          <input id="editUCorreo" type="email" placeholder="Correo">
+          <input id="editUPassword" type="password" placeholder="Contraseña">
+          <input id="editUEdad" type="number" min="1" placeholder="Edad">
+
+          <select id="editURol">
+            <option value="usuario">Usuario</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <select id="editUEstado">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+
+        <button class="btn-agregar" onclick="guardarEdicionUsuario()">Guardar cambios</button>
+        <button type="button" onclick="cancelarEdicionUsuario()">Cancelar</button>
+      </div>
+
+      <div class="card">
+        <h2>Usuarios</h2>
+
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Usuario</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="listaUsuarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/app.js"></script>
+<script>
+verificarSesion();
+</script>
+
+</body>
+</html>
+

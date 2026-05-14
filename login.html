@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="bg">
+
+<div class="auth-box">
+    <h2>Iniciar sesión 💜</h2>
+
+    <input id="loginUser" placeholder="Usuario">
+    <input id="loginPass" type="password" placeholder="Contraseña">
+
+    <!-- IMPORTANTE: type="button" -->
+    <button type="button" onclick="login()">Ingresar</button>
+
+    <p>¿No tienes cuenta? <a href="index.html">Registrarse</a></p>
+</div>
+
+<script>
+document.addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        login();
+    }
+});
+</script>
+<script src="js/app.js"></script>
+
+
+</body>
+</html>
+
+
+
+
+
